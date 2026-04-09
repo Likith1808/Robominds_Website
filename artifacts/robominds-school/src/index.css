@@ -1,9 +1,160 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap');
+/* Apna Haath–style pairing: Plus Jakarta Sans (headings) + Inter (body) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
+
+/* Force all commonly-used Tailwind color families into the 3-color palette. */
+@theme {
+  /* Fresh Sky ramp */
+  --color-blue-50: #eef9ff;
+  --color-blue-100: #d8f2ff;
+  --color-blue-200: #b6e9ff;
+  --color-blue-300: #7edbff;
+  --color-blue-400: #3cc6f9;
+  --color-blue-500: #00a6ed;
+  --color-blue-600: #008bc8;
+  --color-blue-700: #0072a4;
+  --color-blue-800: #005a80;
+  --color-blue-900: #00435f;
+
+  --color-cyan-50: #eef9ff;
+  --color-cyan-100: #d8f2ff;
+  --color-cyan-200: #b6e9ff;
+  --color-cyan-300: #7edbff;
+  --color-cyan-400: #3cc6f9;
+  --color-cyan-500: #00a6ed;
+  --color-cyan-600: #008bc8;
+  --color-cyan-700: #0072a4;
+  --color-cyan-800: #005a80;
+  --color-cyan-900: #00435f;
+
+  --color-indigo-50: #eef9ff;
+  --color-indigo-100: #d8f2ff;
+  --color-indigo-200: #b6e9ff;
+  --color-indigo-300: #7edbff;
+  --color-indigo-400: #3cc6f9;
+  --color-indigo-500: #00a6ed;
+  --color-indigo-600: #008bc8;
+  --color-indigo-700: #0072a4;
+  --color-indigo-800: #005a80;
+  --color-indigo-900: #00435f;
+
+  --color-teal-50: #eef9ff;
+  --color-teal-100: #d8f2ff;
+  --color-teal-200: #b6e9ff;
+  --color-teal-300: #7edbff;
+  --color-teal-400: #3cc6f9;
+  --color-teal-500: #00a6ed;
+  --color-teal-600: #008bc8;
+  --color-teal-700: #0072a4;
+  --color-teal-800: #005a80;
+  --color-teal-900: #00435f;
+
+  --color-green-50: #eef9ff;
+  --color-green-100: #d8f2ff;
+  --color-green-200: #b6e9ff;
+  --color-green-300: #7edbff;
+  --color-green-400: #3cc6f9;
+  --color-green-500: #00a6ed;
+  --color-green-600: #008bc8;
+  --color-green-700: #0072a4;
+  --color-green-800: #005a80;
+  --color-green-900: #00435f;
+
+  /* Crimson Carrot ramp */
+  --color-red-50: #fff2ec;
+  --color-red-100: #ffe0d2;
+  --color-red-200: #ffc2a8;
+  --color-red-300: #ff9a74;
+  --color-red-400: #fa7348;
+  --color-red-500: #f6511d;
+  --color-red-600: #d94316;
+  --color-red-700: #b93612;
+  --color-red-800: #952b0f;
+  --color-red-900: #77210c;
+
+  --color-orange-50: #fff2ec;
+  --color-orange-100: #ffe0d2;
+  --color-orange-200: #ffc2a8;
+  --color-orange-300: #ff9a74;
+  --color-orange-400: #fa7348;
+  --color-orange-500: #f6511d;
+  --color-orange-600: #d94316;
+  --color-orange-700: #b93612;
+  --color-orange-800: #952b0f;
+  --color-orange-900: #77210c;
+
+  --color-pink-50: #fff2ec;
+  --color-pink-100: #ffe0d2;
+  --color-pink-200: #ffc2a8;
+  --color-pink-300: #ff9a74;
+  --color-pink-400: #fa7348;
+  --color-pink-500: #f6511d;
+  --color-pink-600: #d94316;
+  --color-pink-700: #b93612;
+  --color-pink-800: #952b0f;
+  --color-pink-900: #77210c;
+
+  --color-purple-50: #fff2ec;
+  --color-purple-100: #ffe0d2;
+  --color-purple-200: #ffc2a8;
+  --color-purple-300: #ff9a74;
+  --color-purple-400: #fa7348;
+  --color-purple-500: #f6511d;
+  --color-purple-600: #d94316;
+  --color-purple-700: #b93612;
+  --color-purple-800: #952b0f;
+  --color-purple-900: #77210c;
+
+  /* Amber Flame ramp */
+  --color-amber-50: #fff8e6;
+  --color-amber-100: #fff1cc;
+  --color-amber-200: #ffe699;
+  --color-amber-300: #ffda66;
+  --color-amber-400: #ffca29;
+  --color-amber-500: #ffb400;
+  --color-amber-600: #e39f00;
+  --color-amber-700: #c28700;
+  --color-amber-800: #9c6d00;
+  --color-amber-900: #7a5500;
+
+  --color-yellow-50: #fff8e6;
+  --color-yellow-100: #fff1cc;
+  --color-yellow-200: #ffe699;
+  --color-yellow-300: #ffda66;
+  --color-yellow-400: #ffca29;
+  --color-yellow-500: #ffb400;
+  --color-yellow-600: #e39f00;
+  --color-yellow-700: #c28700;
+  --color-yellow-800: #9c6d00;
+  --color-yellow-900: #7a5500;
+
+  /* Neutrals are tinted using Fresh Sky + Amber only. */
+  --color-gray-50: #f4fbff;
+  --color-gray-100: #e8f5ff;
+  --color-gray-200: #d4ebf7;
+  --color-gray-300: #bddce8;
+  --color-gray-400: #8fb3c6;
+  --color-gray-500: #5f8397;
+  --color-gray-600: #446376;
+  --color-gray-700: #2d495a;
+  --color-gray-800: #203543;
+  --color-gray-900: #162631;
+
+  --color-slate-50: #f4fbff;
+  --color-slate-100: #e8f5ff;
+  --color-slate-200: #d4ebf7;
+  --color-slate-300: #bddce8;
+  --color-slate-400: #8fb3c6;
+  --color-slate-500: #5f8397;
+  --color-slate-600: #446376;
+  --color-slate-700: #2d495a;
+  --color-slate-800: #203543;
+  --color-slate-900: #162631;
+}
 
 @theme inline {
   --color-background: hsl(var(--background));
@@ -59,6 +210,7 @@
 
   --font-sans: var(--app-font-sans);
   --font-serif: var(--app-font-serif);
+  --font-heading: var(--app-font-heading);
   --font-mono: var(--app-font-mono);
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -67,12 +219,9 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ROBOMINDS SCHOOL - Color Palette
-   Primary: Deep Navy Blue #1B3A6B
-   Accent: Warm Orange/Amber #F4762A
-   Secondary: Sky Blue #3B9EDC
-   Background: Warm White #FAFAF7
-   Text: Dark charcoal #1C1C1E
+/* ROBOMINDS SCHOOL — Vibrant Summer Sky palette + Apna-style typography
+   Type: Plus Jakarta Sans (headings) + Inter (body), scale & rhythm as Apna Haath
+   Colors: Crimson Carrot #f6511d · Amber #ffb400 · Fresh Sky #00a6ed
 */
 :root {
   --button-outline: rgba(0,0,0, .10);
@@ -81,59 +230,58 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* Deep navy blue background for page */
-  --background: 40 33% 97%;
-  --foreground: 220 60% 12%;
-  --border: 220 20% 88%;
+  --background: 198 100% 98%;
+  --foreground: 198 100% 22%;
+  --border: 198 45% 84%;
   --card: 0 0% 100%;
-  --card-foreground: 220 60% 12%;
-  --card-border: 220 20% 90%;
-  --sidebar: 220 70% 15%;
+  --card-foreground: 198 100% 22%;
+  --card-border: 198 45% 86%;
+  --sidebar: 198 100% 22%;
   --sidebar-foreground: 0 0% 100%;
-  --sidebar-border: 220 50% 25%;
-  --sidebar-primary: 24 90% 56%;
+  --sidebar-border: 198 80% 30%;
+  --sidebar-primary: 15 92% 54%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 24 90% 56%;
+  --sidebar-accent: 42 100% 50%;
   --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-ring: 24 90% 56%;
+  --sidebar-ring: 198 100% 46%;
   --popover: 0 0% 100%;
-  --popover-foreground: 220 60% 12%;
-  --popover-border: 220 20% 88%;
-  /* Primary: Deep Navy Blue */
-  --primary: 220 60% 25%;
+  --popover-foreground: 198 100% 22%;
+  --popover-border: 198 45% 84%;
+  /* Primary: Fresh Sky */
+  --primary: 198 100% 46%;
   --primary-foreground: 0 0% 100%;
-  /* Secondary: Sky Blue */
-  --secondary: 205 65% 55%;
-  --secondary-foreground: 0 0% 100%;
-  /* Muted */
-  --muted: 220 20% 94%;
-  --muted-foreground: 220 15% 50%;
-  /* Accent: Warm Orange */
-  --accent: 24 90% 56%;
+  /* Secondary: Amber Flame */
+  --secondary: 42 100% 50%;
+  --secondary-foreground: 198 100% 22%;
+  --muted: 198 65% 94%;
+  --muted-foreground: 198 40% 38%;
+  /* Accent: Crimson Carrot */
+  --accent: 15 92% 54%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
+  --destructive: 15 92% 54%;
   --destructive-foreground: 0 0% 100%;
-  --input: 220 20% 85%;
-  --ring: 24 90% 56%;
-  --chart-1: 220 60% 25%;
-  --chart-2: 24 90% 56%;
-  --chart-3: 205 65% 55%;
-  --chart-4: 142 60% 45%;
-  --chart-5: 280 50% 55%;
+  --input: 198 45% 84%;
+  --ring: 198 100% 46%;
+  --chart-1: 198 100% 46%;
+  --chart-2: 15 92% 54%;
+  --chart-3: 42 100% 50%;
+  --chart-4: 198 100% 36%;
+  --chart-5: 15 92% 44%;
 
-  --app-font-sans: 'Poppins', sans-serif;
-  --app-font-serif: 'Merriweather', serif;
+  --app-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --app-font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --app-font-serif: "Merriweather", serif;
   --app-font-mono: Menlo, monospace;
   --radius: .5rem;
 
-  --shadow-2xs: 0px 1px 2px 0px rgba(27, 58, 107, 0.05);
-  --shadow-xs: 0px 1px 3px 0px rgba(27, 58, 107, 0.08);
-  --shadow-sm: 0px 2px 4px 0px rgba(27, 58, 107, 0.08), 0px 1px 2px -1px rgba(27, 58, 107, 0.05);
-  --shadow: 0px 4px 8px 0px rgba(27, 58, 107, 0.10), 0px 2px 4px -1px rgba(27, 58, 107, 0.06);
-  --shadow-md: 0px 6px 12px 0px rgba(27, 58, 107, 0.10), 0px 3px 6px -1px rgba(27, 58, 107, 0.06);
-  --shadow-lg: 0px 10px 20px 0px rgba(27, 58, 107, 0.12), 0px 5px 10px -1px rgba(27, 58, 107, 0.07);
-  --shadow-xl: 0px 16px 32px 0px rgba(27, 58, 107, 0.14), 0px 8px 16px -1px rgba(27, 58, 107, 0.08);
-  --shadow-2xl: 0px 24px 48px 0px rgba(27, 58, 107, 0.16);
+  --shadow-2xs: 0px 1px 2px 0px rgba(0, 166, 237, 0.08);
+  --shadow-xs: 0px 1px 3px 0px rgba(0, 166, 237, 0.12);
+  --shadow-sm: 0px 2px 4px 0px rgba(0, 166, 237, 0.12), 0px 1px 2px -1px rgba(246, 81, 29, 0.08);
+  --shadow: 0px 4px 8px 0px rgba(0, 166, 237, 0.16), 0px 2px 4px -1px rgba(246, 81, 29, 0.10);
+  --shadow-md: 0px 6px 12px 0px rgba(0, 166, 237, 0.18), 0px 3px 6px -1px rgba(246, 81, 29, 0.12);
+  --shadow-lg: 0px 10px 20px 0px rgba(0, 166, 237, 0.22), 0px 5px 10px -1px rgba(246, 81, 29, 0.14);
+  --shadow-xl: 0px 16px 32px 0px rgba(0, 166, 237, 0.24), 0px 8px 16px -1px rgba(246, 81, 29, 0.16);
+  --shadow-2xl: 0px 24px 48px 0px rgba(0, 166, 237, 0.28);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -159,40 +307,40 @@
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
-  --background: 220 60% 8%;
-  --foreground: 220 10% 95%;
-  --border: 220 30% 20%;
-  --card: 220 50% 12%;
-  --card-foreground: 220 10% 95%;
-  --card-border: 220 30% 22%;
-  --sidebar: 220 70% 8%;
+  --background: 198 100% 10%;
+  --foreground: 198 80% 94%;
+  --border: 198 55% 24%;
+  --card: 198 90% 13%;
+  --card-foreground: 198 80% 94%;
+  --card-border: 198 55% 26%;
+  --sidebar: 198 100% 8%;
   --sidebar-foreground: 0 0% 95%;
-  --sidebar-border: 220 50% 18%;
-  --sidebar-primary: 24 90% 56%;
+  --sidebar-border: 198 60% 18%;
+  --sidebar-primary: 15 92% 54%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 24 90% 56%;
-  --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-ring: 24 90% 56%;
-  --popover: 220 50% 12%;
-  --popover-foreground: 220 10% 95%;
-  --popover-border: 220 30% 22%;
-  --primary: 220 55% 60%;
+  --sidebar-accent: 42 100% 50%;
+  --sidebar-accent-foreground: 198 100% 12%;
+  --sidebar-ring: 198 100% 46%;
+  --popover: 198 90% 13%;
+  --popover-foreground: 198 80% 94%;
+  --popover-border: 198 55% 26%;
+  --primary: 198 100% 56%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 205 65% 55%;
-  --secondary-foreground: 0 0% 100%;
-  --muted: 220 30% 18%;
-  --muted-foreground: 220 15% 65%;
-  --accent: 24 90% 56%;
+  --secondary: 42 100% 50%;
+  --secondary-foreground: 198 100% 12%;
+  --muted: 198 55% 20%;
+  --muted-foreground: 198 45% 72%;
+  --accent: 15 92% 54%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 75% 55%;
+  --destructive: 15 92% 54%;
   --destructive-foreground: 0 0% 100%;
-  --input: 220 30% 25%;
-  --ring: 24 90% 56%;
-  --chart-1: 220 55% 60%;
-  --chart-2: 24 90% 56%;
-  --chart-3: 205 65% 55%;
-  --chart-4: 142 60% 45%;
-  --chart-5: 280 50% 55%;
+  --input: 198 55% 26%;
+  --ring: 198 100% 56%;
+  --chart-1: 198 100% 56%;
+  --chart-2: 15 92% 54%;
+  --chart-3: 42 100% 50%;
+  --chart-4: 198 100% 46%;
+  --chart-5: 15 92% 46%;
   --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.3);
   --shadow-xs: 0px 1px 3px 0px rgba(0,0,0,0.35);
   --shadow-sm: 0px 2px 4px 0px rgba(0,0,0,0.35), 0px 1px 2px -1px rgba(0,0,0,0.2);
@@ -208,8 +356,49 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Apna Haath–style type scale (Plus Jakarta on headings, Inter on body) */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--app-font-heading), system-ui, sans-serif;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: hsl(var(--foreground));
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+  }
+
+  p {
+    color: hsl(var(--muted-foreground));
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
   }
 }
 
@@ -285,15 +474,114 @@
 
   /* School-specific utilities */
   .school-hero-gradient {
-    background: linear-gradient(135deg, hsl(220, 60%, 15%) 0%, hsl(220, 60%, 25%) 50%, hsl(205, 65%, 35%) 100%);
+    background: linear-gradient(135deg, hsl(198 100% 24%) 0%, hsl(15 92% 54%) 50%, hsl(42 100% 50%) 100%);
   }
 
   .orange-gradient {
-    background: linear-gradient(135deg, hsl(24, 90%, 50%) 0%, hsl(30, 95%, 60%) 100%);
+    background: linear-gradient(135deg, hsl(15 92% 54%) 0%, hsl(42 100% 50%) 100%);
   }
 
   .section-divider {
     border-top: 3px solid hsl(var(--accent));
     width: 60px;
+  }
+
+  /* Animated mesh hero background (SAGAN-style, school palette) */
+  .gradient-mesh {
+    background: linear-gradient(
+      135deg,
+      hsl(198 100% 94%) 0%,
+      hsl(198 90% 90%) 18%,
+      hsl(42 100% 95%) 40%,
+      hsl(15 92% 96%) 62%,
+      hsl(198 100% 94%) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientMesh 25s ease-in-out infinite;
+  }
+
+  .pulse-ring {
+    animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+
+  .pulse-dot {
+    animation: pulseDot 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  }
+
+  .animate-marquee-slow {
+    animation: marqueeScroll 32s linear infinite;
+  }
+}
+
+@keyframes gradientMesh {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gradient-mesh {
+    animation: none;
+  }
+
+  .pulse-ring,
+  .pulse-dot,
+  .animate-marquee-slow {
+    animation: none;
   }
 }

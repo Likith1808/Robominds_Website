@@ -1,16 +1,49 @@
 import { Link } from "wouter";
 import { ArrowRight, Target, Eye, Heart, BookOpen, Users2, MessageSquare, MapPin } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import PageBanner from "@/components/PageBanner";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { fadeUp, staggerContainer } from "@/lib/animations";
 
 const values = [
-  { icon: Heart, name: "Care", desc: "Every child is seen, heard and supported every single day.", color: "bg-red-50 text-red-600 border-red-200" },
-  { icon: BookOpen, name: "Discipline", desc: "Structured learning within a positive, encouraging environment.", color: "bg-blue-50 text-blue-600 border-blue-200" },
-  { icon: Target, name: "Creativity", desc: "Arts, craft and activities are given equal importance alongside academics.", color: "bg-purple-50 text-purple-600 border-purple-200" },
-  { icon: MessageSquare, name: "Honesty", desc: "Transparent, open communication with parents at all times.", color: "bg-amber-50 text-amber-600 border-amber-200" },
-  { icon: Users2, name: "Community", desc: "Proud part of the BHEL Township neighbourhood and its families.", color: "bg-green-50 text-green-600 border-green-200" },
+  {
+    icon: Heart,
+    name: "Care",
+    desc: "Every child is seen, heard and supported every single day.",
+    gradient: "from-rose-500 to-pink-500",
+    tint: "from-rose-500/10 to-pink-500/10",
+  },
+  {
+    icon: BookOpen,
+    name: "Discipline",
+    desc: "Structured learning within a positive, encouraging environment.",
+    gradient: "from-blue-500 to-indigo-500",
+    tint: "from-blue-500/10 to-indigo-500/10",
+  },
+  {
+    icon: Target,
+    name: "Creativity",
+    desc: "Arts, craft and activities are given equal importance alongside academics.",
+    gradient: "from-violet-500 to-purple-500",
+    tint: "from-violet-500/10 to-purple-500/10",
+  },
+  {
+    icon: MessageSquare,
+    name: "Honesty",
+    desc: "Transparent, open communication with parents at all times.",
+    gradient: "from-amber-500 to-orange-500",
+    tint: "from-amber-500/10 to-orange-500/10",
+  },
+  {
+    icon: Users2,
+    name: "Community",
+    desc: "Proud part of the BHEL Township neighbourhood and its families.",
+    gradient: "from-emerald-500 to-teal-500",
+    tint: "from-emerald-500/10 to-teal-500/10",
+  },
 ];
 
 const schoolFacts = [
@@ -22,24 +55,45 @@ const schoolFacts = [
   { label: "Transport", value: "School Van Available" },
 ];
 
-const staff = [
-  { name: "Ms. Anusha Reddy", role: "Principal & Class Teacher, Grade 5", initials: "AR", color: "bg-blue-600" },
-  { name: "Ms. Priya Sharma", role: "Class Teacher, Grade 4", initials: "PS", color: "bg-purple-600" },
-  { name: "Mr. Suresh Kumar", role: "Class Teacher, Grade 3", initials: "SK", color: "bg-green-600" },
-  { name: "Ms. Lakshmi Devi", role: "Class Teacher, Grade 2", initials: "LD", color: "bg-amber-600" },
-  { name: "Ms. Kavitha Rao", role: "Class Teacher, Grade 1", initials: "KR", color: "bg-red-600" },
-  { name: "Ms. Meena Patel", role: "Pre-Primary Teacher", initials: "MP", color: "bg-indigo-600" },
+const whyReasons = [
+  {
+    title: "Located within BHEL Township",
+    desc: "A safe, familiar neighbourhood — convenient for BHEL colony families.",
+    gradient: "from-blue-500/10 to-indigo-500/10",
+  },
+  {
+    title: "Small, Caring Class Sizes",
+    desc: "Every child gets individual attention — teachers know every student personally.",
+    gradient: "from-rose-500/10 to-pink-500/10",
+  },
+  {
+    title: "Balanced Approach",
+    desc: "Academics, sports, arts and culture — all given equal importance.",
+    gradient: "from-amber-500/10 to-orange-500/10",
+  },
+  {
+    title: "Regular Parent Involvement",
+    desc: "Open notices, PTM and direct communication with teachers.",
+    gradient: "from-emerald-500/10 to-teal-500/10",
+  },
 ];
 
-const whyReasons = [
-  { title: "Located within BHEL Township", desc: "A safe, familiar neighbourhood — convenient for BHEL colony families." },
-  { title: "Small, Caring Class Sizes", desc: "Every child gets individual attention — teachers know every student personally." },
-  { title: "Balanced Approach", desc: "Academics, sports, arts and culture — all given equal importance." },
-  { title: "Regular Parent Involvement", desc: "Open notices, PTM and direct communication with teachers." },
-];
+const localImage = (fileName: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/${encodeURIComponent(fileName)}`;
 
 export default function AboutUs() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const coreValuesRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: coreValuesRef,
+    offset: ["start center", "end center"],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
     <div>
       <PageBanner
@@ -49,7 +103,7 @@ export default function AboutUs() {
       />
 
       {/* OUR STORY */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -74,23 +128,20 @@ export default function AboutUs() {
                 Apply for Admission <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div
-              className="h-80 rounded-2xl shadow-xl flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, hsl(220,60%,20%), hsl(205,65%,40%))" }}
-            >
-              <div className="text-center text-white px-8">
-                <div className="text-5xl mb-4">🏫</div>
-                <div className="text-2xl font-bold mb-2">ROBOMINDS SCHOOL</div>
-                <div className="text-blue-200">Est. in Bhavanipuram, RC Puram</div>
-                <div className="text-blue-200 text-sm mt-1">Serving BHEL Township Families</div>
-              </div>
+            <div className="h-80 overflow-hidden rounded-2xl shadow-xl">
+              <img
+                src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/robominds-school-building.png`}
+                alt="ROBOMINDS SCHOOL building in Bhavanipuram"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* VISION & MISSION */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Our Direction</div>
@@ -118,70 +169,133 @@ export default function AboutUs() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* PRINCIPAL'S MESSAGE */}
-      <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
+      <SectionReveal className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">From the Principal's Desk</div>
             <h2 className="text-3xl font-bold" style={{ color: "hsl(220,60%,25%)" }}>Principal's Message</h2>
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto mt-4" />
           </div>
-          <div className="bg-gray-50 rounded-2xl p-8 md:p-10 border border-gray-100 shadow-sm">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-xl shadow">
-                AR
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="bg-gray-50 rounded-2xl p-8 md:p-10 border border-gray-100 shadow-sm">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-16 h-16 rounded-full overflow-hidden shadow border border-white/40 bg-white">
+                  <img
+                    src={localImage("Principal.png")}
+                    alt="Principal of ROBOMINDS SCHOOL"
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <div className="font-bold text-gray-900 text-lg">Ms. Anusha Reddy</div>
+                  <div className="text-gray-500 text-sm">Principal, ROBOMINDS SCHOOL</div>
+                </div>
               </div>
-              <div>
-                <div className="font-bold text-gray-900 text-lg">Ms. Anusha Reddy</div>
-                <div className="text-gray-500 text-sm">Principal, ROBOMINDS SCHOOL</div>
+              <blockquote className="space-y-4 text-gray-700 leading-relaxed">
+                <p>Dear Parents and Students,</p>
+                <p>
+                  At ROBOMINDS SCHOOL, we believe every child carries a spark — a unique curiosity, a special gift, a potential waiting to unfold. Our job as educators is not just to teach, but to create an environment where that spark can grow into something beautiful.
+                </p>
+                <p>
+                  Education in the early years is not only about reading and writing — it is about building confidence, developing a love for learning, and helping children understand who they are and what they are capable of. Every morning assembly, every art class, every sports day moment — these are the building blocks of character.
+                </p>
+                <p>
+                  We are deeply committed to partnering with you as parents. No school can succeed without the support of a caring family — and together, we can give each child the best possible start in life.
+                </p>
+                <p>
+                  I warmly invite you to visit ROBOMINDS SCHOOL, meet our dedicated team, and experience firsthand the warm, nurturing environment we have built for your child.
+                </p>
+                <p className="font-semibold text-blue-900">Warm regards,<br />Ms. Anusha Reddy<br />Principal, ROBOMINDS SCHOOL</p>
+              </blockquote>
+            </div>
+
+            <div className="relative">
+              <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-xl">
+                <img
+                  src={localImage("Principal.png")}
+                  alt="Ms. Anusha Reddy, Principal"
+                  className="h-[420px] w-full rounded-xl object-cover"
+                  loading="lazy"
+                />
               </div>
             </div>
-            <blockquote className="space-y-4 text-gray-700 leading-relaxed">
-              <p>Dear Parents and Students,</p>
-              <p>
-                At ROBOMINDS SCHOOL, we believe every child carries a spark — a unique curiosity, a special gift, a potential waiting to unfold. Our job as educators is not just to teach, but to create an environment where that spark can grow into something beautiful.
-              </p>
-              <p>
-                Education in the early years is not only about reading and writing — it is about building confidence, developing a love for learning, and helping children understand who they are and what they are capable of. Every morning assembly, every art class, every sports day moment — these are the building blocks of character.
-              </p>
-              <p>
-                We are deeply committed to partnering with you as parents. No school can succeed without the support of a caring family — and together, we can give each child the best possible start in life.
-              </p>
-              <p>
-                I warmly invite you to visit ROBOMINDS SCHOOL, meet our dedicated team, and experience firsthand the warm, nurturing environment we have built for your child.
-              </p>
-              <p className="font-semibold text-blue-900">Warm regards,<br />Ms. Anusha Reddy<br />Principal, ROBOMINDS SCHOOL</p>
-            </blockquote>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* CORE VALUES */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-14">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">What We Stand For</div>
             <h2 className="text-3xl font-bold" style={{ color: "hsl(220,60%,25%)" }}>Our Core Values</h2>
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto mt-4" />
+            <p className="mt-4 text-base text-gray-500">
+              Getting started is simple - these values guide every interaction in our school community.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {values.map(({ icon: Icon, name, desc, color }, i) => (
-              <div key={i} className={`border rounded-xl p-5 text-center ${color} hover:shadow-md transition-shadow`}>
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-bold text-lg mb-2">{name}</h3>
-                <p className="text-sm leading-relaxed opacity-80">{desc}</p>
-              </div>
-            ))}
-          </div>
+          <motion.div
+            ref={coreValuesRef}
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="relative max-w-5xl mx-auto"
+          >
+            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-black/10 md:-translate-x-px" />
+            <motion.div
+              style={{ scaleY, transformOrigin: "top" }}
+              className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent via-primary to-secondary md:-translate-x-px"
+            />
+            <div className="space-y-8">
+              {values.map(({ icon: Icon, name, desc, gradient, tint }, i) => (
+                <motion.div
+                  key={name}
+                  variants={fadeUp}
+                  className={`relative flex flex-col md:flex-row items-start gap-5 md:gap-8 ${
+                    i % 2 === 1 ? "md:flex-row-reverse md:text-right" : ""
+                  }`}
+                >
+                  <div className="relative z-10 md:absolute md:left-1/2 md:-translate-x-1/2">
+                    <motion.div
+                      whileInView={{ scale: [0.5, 1.1, 1] }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.45, delay: 0.1 }}
+                      className={`w-14 h-14 rounded-full bg-gradient-to-br ${gradient} flex items-center justify-center text-white shadow-lg ring-4 ring-gray-50`}
+                    >
+                      <Icon className="w-6 h-6" strokeWidth={1.7} />
+                    </motion.div>
+                  </div>
+
+                  <motion.div
+                    whileHover={{ y: -6, transition: { type: "spring", stiffness: 300 } }}
+                    className={`group relative overflow-hidden rounded-2xl border border-black/5 bg-white p-6 shadow-md ${
+                      i % 2 === 1 ? "md:mr-auto" : "md:ml-auto"
+                    } md:w-[calc(50%-2.5rem)]`}
+                  >
+                    <div className={`absolute inset-0 bg-gradient-to-br ${tint} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
+                    <div className="relative z-10">
+                      <span className="inline-block text-xs font-bold text-amber-500 mb-2 uppercase tracking-wider">
+                        Core Value {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-heading font-bold text-2xl text-primary mb-2">{name}</h3>
+                      <p className="text-[15px] leading-relaxed text-gray-500">{desc}</p>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* SCHOOL FACTS */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Key Facts</div>
@@ -197,32 +311,57 @@ export default function AboutUs() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* MEET THE STAFF */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Our Team</div>
             <h2 className="text-3xl font-bold" style={{ color: "hsl(220,60%,25%)" }}>Meet Our Staff</h2>
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto mt-4" />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
-            {staff.map(({ name, role, initials, color }, i) => (
-              <div key={i} className="bg-white rounded-xl p-5 text-center shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                <div className={`w-16 h-16 ${color} rounded-full flex items-center justify-center text-white font-bold text-lg mx-auto mb-3 shadow`}>
-                  {initials}
-                </div>
-                <div className="font-semibold text-gray-900 text-sm mb-1">{name}</div>
-                <div className="text-gray-500 text-xs leading-tight">{role}</div>
-              </div>
-            ))}
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="bg-white rounded-2xl p-8 md:p-10 border border-gray-100 shadow-sm">
+              <h3 className="text-2xl font-bold mb-4" style={{ color: "hsl(220,60%,25%)" }}>
+                Dedicated Teachers, Caring Mentors
+              </h3>
+              <div className="w-12 h-1 bg-amber-400 rounded mb-6" />
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Our team at ROBOMINDS SCHOOL is made up of passionate educators who
+                believe in nurturing every child with patience, empathy, and
+                personal attention. From Pre-Primary to Class 5, our teachers work
+                closely with students to build strong academic foundations and
+                confident personalities.
+              </p>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                We focus on interactive learning, regular parent communication, and
+                creating a joyful classroom environment where children feel safe,
+                valued, and motivated to explore. Every staff member plays an
+                important role in shaping not just marks, but values and character.
+              </p>
+              <p className="text-gray-600 leading-relaxed">
+                Together, our teachers and support staff create a family-like
+                atmosphere that makes ROBOMINDS a trusted school for BHEL Township
+                and RC Puram families.
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-xl">
+              <img
+                src={localImage("womens day.jpg")}
+                alt="ROBOMINDS SCHOOL staff team"
+                className="h-[360px] w-full rounded-xl object-cover"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* WHY CHOOSE US */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Why ROBOMINDS</div>
@@ -230,23 +369,28 @@ export default function AboutUs() {
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto mt-4" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {whyReasons.map(({ title, desc }, i) => (
-              <div key={i} className="flex items-start gap-4 bg-gray-50 rounded-xl p-5 border border-gray-100">
-                <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="text-amber-600 font-bold text-sm">{i + 1}</span>
+            {whyReasons.map(({ title, desc, gradient }, i) => (
+              <div
+                key={i}
+                className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/90 p-6 shadow-lg backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
+                <div className="relative z-10">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-amber-100">
+                    <span className="text-sm font-bold text-amber-600">{i + 1}</span>
+                  </div>
+                  <div className="mb-2 font-semibold text-primary">{title}</div>
+                  <div className="text-sm leading-relaxed text-muted-foreground">{desc}</div>
                 </div>
-                <div>
-                  <div className="font-semibold text-gray-900 mb-1">{title}</div>
-                  <div className="text-gray-500 text-sm">{desc}</div>
-                </div>
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-colors duration-300 group-hover:border-accent/25" />
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* CTA */}
-      <section
+      <SectionReveal
         className="py-14 px-4 text-center"
         style={{ background: "linear-gradient(135deg, hsl(220,60%,20%), hsl(220,60%,30%))" }}
       >
@@ -267,7 +411,7 @@ export default function AboutUs() {
             Call Us Now
           </a>
         </div>
-      </section>
+      </SectionReveal>
 
       <Dialog open={enquiryOpen} onOpenChange={setEnquiryOpen}>
         <DialogContent className="max-w-lg">

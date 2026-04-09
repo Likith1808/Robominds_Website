@@ -1,5 +1,9 @@
 import { Calendar, Clock, MapPin, Download, Bell } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { SectionReveal } from "@/components/motion/SectionReveal";
+
+const localImage = (fileName: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/${encodeURIComponent(fileName)}`;
 
 const upcomingEvents = [
   {
@@ -61,18 +65,21 @@ const pastEvents = [
     date: "Dec 15, 2024",
     summary: "Our students put on a spectacular show of dance, drama and music. A wonderful evening!",
     color: "from-purple-400 to-purple-600",
+    imageUrl: localImage("Annual day.png"),
   },
   {
     name: "Independence Day 2024",
     date: "Aug 15, 2024",
     summary: "Flag hoisting, patriotic songs and march past by all classes — a proud day for ROBOMINDS.",
     color: "from-blue-400 to-blue-600",
+    imageUrl: localImage("Independance day.png"),
   },
   {
-    name: "Sports Day 2024",
-    date: "Jan 18, 2024",
-    summary: "Exciting races, team games and relay competitions. Every child was a winner!",
+    name: "Sankranthi Celebration 2024",
+    date: "Jan 14, 2024",
+    summary: "Traditional Sankranthi activities and festive celebration with students and staff.",
     color: "from-green-400 to-green-600",
+    imageUrl: localImage("sankranthi.jpg"),
   },
 ];
 
@@ -101,7 +108,7 @@ export default function Events() {
       />
 
       {/* UPCOMING EVENTS */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">What's Coming</div>
@@ -133,10 +140,10 @@ export default function Events() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ACADEMIC CALENDAR */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Plan Ahead</div>
@@ -162,10 +169,10 @@ export default function Events() {
             </button>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* HOLIDAY LIST */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Days Off</div>
@@ -193,10 +200,10 @@ export default function Events() {
             </button>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* PAST EVENTS */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Look Back</div>
@@ -204,10 +211,23 @@ export default function Events() {
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto mt-3" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {pastEvents.map(({ name, date, summary, color }, i) => (
-              <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                <div className={`h-32 bg-gradient-to-br ${color} flex items-end p-3`}>
-                  <span className="text-white text-xs font-semibold bg-black/30 px-2 py-1 rounded">{name}</span>
+            {pastEvents.map(({ name, date, summary, color, imageUrl }, i) => (
+              <div
+                key={i}
+                className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/90 p-2 shadow-lg backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div
+                  className={`relative flex h-32 items-end overflow-hidden rounded-xl bg-gradient-to-br ${color}`}
+                  style={{
+                    backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.1)), url("${imageUrl}")`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }}
+                >
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent opacity-95" />
+                  <span className="relative z-10 m-3 rounded-md bg-black/35 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                    {name}
+                  </span>
                 </div>
                 <div className="p-4">
                   <div className="flex items-center gap-1 text-gray-400 text-xs mb-2">
@@ -216,14 +236,15 @@ export default function Events() {
                   </div>
                   <p className="text-gray-600 text-sm leading-relaxed">{summary}</p>
                 </div>
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-colors duration-300 group-hover:border-accent/25" />
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* NOTICES */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Stay Informed</div>
@@ -243,7 +264,7 @@ export default function Events() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

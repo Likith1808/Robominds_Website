@@ -1,5 +1,6 @@
 import { Phone, Bus, FileText, Check, ChevronDown } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 import EnquiryForm from "@/components/EnquiryForm";
 import { useState } from "react";
 
@@ -69,7 +70,7 @@ export default function Admissions() {
       />
 
       {/* ADMISSION STATUS HERO */}
-      <section className="py-10 bg-white">
+      <SectionReveal className="py-10 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6">
             <div className="flex-1">
@@ -90,10 +91,10 @@ export default function Admissions() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* AGE ELIGIBILITY TABLE */}
-      <section className="py-12 bg-gray-50">
+      <SectionReveal className="py-12 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Age Eligibility</div>
@@ -114,10 +115,10 @@ export default function Admissions() {
           </div>
           <p className="text-center text-xs text-gray-500 mt-3">* Age calculated as of June 1 of the admission year</p>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ADMISSION PROCESS */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">How to Apply</div>
@@ -139,10 +140,10 @@ export default function Admissions() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* DOCUMENTS REQUIRED */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Be Prepared</div>
@@ -169,10 +170,10 @@ export default function Admissions() {
             </p>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* TRANSPORT */}
-      <section className="py-12 bg-white">
+      <SectionReveal className="py-12 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 flex items-start gap-5">
             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
@@ -189,10 +190,10 @@ export default function Admissions() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* FEES */}
-      <section className="py-12 bg-gray-50">
+      <SectionReveal className="py-12 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6">
             <h3 className="font-bold text-amber-900 text-lg mb-3">Fee Structure</h3>
@@ -205,10 +206,10 @@ export default function Admissions() {
             </p>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ENQUIRY FORM */}
-      <section className="py-16 bg-white" id="enquiry">
+      <SectionReveal className="py-16 bg-white" id="enquiry">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Get in Touch</div>
@@ -220,10 +221,10 @@ export default function Admissions() {
             <EnquiryForm />
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* FAQ */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Common Questions</div>
@@ -236,10 +237,10 @@ export default function Admissions() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* CONTACT REMINDER */}
-      <section className="py-10 bg-white border-t border-gray-100">
+      <SectionReveal className="py-10 bg-white border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
             <span><strong className="text-gray-900">Phone:</strong> <a href="tel:+919441868384" className="text-blue-700 hover:underline">+91 94418 68384</a></span>
@@ -247,7 +248,7 @@ export default function Admissions() {
             <span><strong className="text-gray-900">Address:</strong> 6-52, Rd No. 2, Phase 2, Bhavanipuram, RC Puram, Hyderabad — 502032</span>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

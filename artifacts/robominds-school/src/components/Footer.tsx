@@ -1,9 +1,80 @@
+"use client";
+
 import { Link } from "wouter";
+import { motion } from "framer-motion";
 import { Phone, MessageCircle, MapPin, Clock, Mail } from "lucide-react";
+
+import { viewportOnce } from "@/lib/animations";
+import { AnimatedDock } from "@/components/ui/animated-dock";
+
+function publicIcon(name: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "") || "";
+  return `${base}/icons/${name}`;
+}
+
+const footerDockItems = [
+  {
+    link: "https://wa.me/919441868384",
+    target: "_blank" as const,
+    "aria-label": "WhatsApp",
+    itemClassName: "bg-[#25D366] ring-2 ring-white/15",
+    Icon: (
+      <img
+        src={publicIcon("whatsapp.png")}
+        alt=""
+        width={28}
+        height={28}
+        className="h-7 w-7 object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
+  },
+  {
+    link: "tel:+919441868384",
+    "aria-label": "Call school",
+    itemClassName: "bg-blue-600 ring-2 ring-white/15",
+    Icon: (
+      <img
+        src={publicIcon("phone.png")}
+        alt=""
+        width={24}
+        height={24}
+        className="h-6 w-6 object-contain brightness-0 invert"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
+  },
+  {
+    link: "https://www.instagram.com/a_robominds?igsh=MTBtYm01eG1uNWdzNA==",
+    target: "_blank" as const,
+    "aria-label": "Instagram",
+    itemClassName:
+      "bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#F77737] ring-2 ring-white/15",
+    Icon: (
+      <img
+        src={publicIcon("instagram.png")}
+        alt=""
+        width={28}
+        height={28}
+        className="h-7 w-7 object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <motion.footer
+      className="bg-gray-900 text-gray-300"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewportOnce}
+      transition={{ duration: 0.65, ease: "easeOut" }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Column 1: School Info */}
@@ -16,31 +87,17 @@ export default function Footer() {
                 R
               </div>
               <div>
-                <div className="font-bold text-white text-lg leading-tight">ROBOMINDS</div>
+                <div className="font-heading font-bold text-white text-lg leading-tight">ROBOMINDS</div>
                 <div className="text-xs text-amber-400 leading-tight tracking-wide">SCHOOL</div>
               </div>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed mb-4">
               Where Every Child Grows, Learns &amp; Shines. A nurturing school in the heart of BHEL Township, RC Puram.
             </p>
-            <div className="flex gap-3">
-              <a
-                href="https://wa.me/919441868384"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-500 transition-colors"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle className="w-4 h-4 text-white" />
-              </a>
-              <a
-                href="tel:+919441868384"
-                className="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors"
-                aria-label="Call"
-              >
-                <Phone className="w-4 h-4 text-white" />
-              </a>
-            </div>
+            <AnimatedDock
+              className="mx-0 w-fit justify-start"
+              items={footerDockItems}
+            />
           </div>
 
           {/* Column 2: Quick Links */}
@@ -146,6 +203,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

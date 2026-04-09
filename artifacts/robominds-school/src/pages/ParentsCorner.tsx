@@ -1,5 +1,6 @@
 import { Bell, Download, Bus, Calendar, MessageSquare, Clock, AlertCircle } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 const latestNotice = {
   type: "PTM",
@@ -57,7 +58,7 @@ export default function ParentsCorner() {
       />
 
       {/* LATEST NOTICE */}
-      <section className="py-8 bg-white">
+      <SectionReveal className="py-8 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-5 flex items-start gap-4">
             <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center shrink-0">
@@ -69,10 +70,10 @@ export default function ParentsCorner() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* CIRCULARS */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">School Circulars</div>
@@ -98,10 +99,10 @@ export default function ParentsCorner() {
             <button className="text-sm text-gray-500 hover:text-gray-700 underline">View older circulars</button>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ACADEMIC CALENDAR */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Important Dates</div>
@@ -127,10 +128,10 @@ export default function ParentsCorner() {
             </button>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* TRANSPORT */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">School Transport</div>
@@ -175,10 +176,10 @@ export default function ParentsCorner() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* TEACHER CONTACT */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Reach Out</div>
@@ -208,10 +209,10 @@ export default function ParentsCorner() {
             For urgent queries, contact the school office directly: <a href="tel:+919441868384" className="font-bold hover:underline">+91 94418 68384</a> or <a href="https://wa.me/919441868384" className="font-bold hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* HELP SECTION */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Parent Help</div>
@@ -230,10 +231,10 @@ export default function ParentsCorner() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* HOLIDAY DOWNLOAD */}
-      <section className="py-10 bg-white border-t border-gray-100">
+      <SectionReveal className="py-10 bg-white border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <div className="flex flex-wrap justify-center gap-4">
             <button className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-amber-100 transition-colors">
@@ -246,7 +247,7 @@ export default function ParentsCorner() {
             </button>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

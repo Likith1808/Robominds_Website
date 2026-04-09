@@ -1,5 +1,6 @@
 import { BookOpen, Clock, Award, Monitor, Beaker } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 const classStages = [
   { stage: "Pre-Nursery / Nursery", subjects: "Play-based learning, colours, shapes, numbers, rhymes, social skills", bg: "bg-pink-50 border-pink-200" },
@@ -48,7 +49,7 @@ export default function Academics() {
       />
 
       {/* BOARD OVERVIEW */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-blue-900 rounded-2xl p-8 text-white text-center mb-10">
             <div className="inline-block bg-amber-500 text-white text-sm font-bold px-4 py-1.5 rounded-full mb-4">
@@ -60,10 +61,10 @@ export default function Academics() {
             </p>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* CLASS STRUCTURE */}
-      <section className="py-10 bg-gray-50">
+      <SectionReveal className="py-10 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Class Structure</div>
@@ -86,10 +87,10 @@ export default function Academics() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* SUBJECTS */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">All Subjects</div>
@@ -105,10 +106,10 @@ export default function Academics() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* TEACHING APPROACH */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
             <div>
@@ -152,10 +153,10 @@ export default function Academics() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ASSESSMENT */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Progress Tracking</div>
@@ -175,10 +176,10 @@ export default function Academics() {
             </ul>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* SCHOOL TIMINGS */}
-      <section className="py-12 bg-gray-50">
+      <SectionReveal className="py-12 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-blue-900 rounded-2xl p-6 text-white">
             <div className="flex items-center gap-3 mb-4">
@@ -205,7 +206,7 @@ export default function Academics() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

@@ -1,6 +1,10 @@
 import { Link } from "wouter";
 import { Dumbbell, Palette, Calendar, Users, ArrowRight, Trophy, Star } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { SectionReveal } from "@/components/motion/SectionReveal";
+
+const localImage = (fileName: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/${encodeURIComponent(fileName)}`;
 
 const festivals = [
   "Annual Day — Performances, awards, cultural show",
@@ -13,10 +17,10 @@ const festivals = [
 ];
 
 const clubs = [
-  { name: "Drawing Club", desc: "Weekly art sessions where students explore colours, shapes and creative techniques.", icon: "🎨" },
-  { name: "Story Club", desc: "Children come together to read, share and create their own stories.", icon: "📖" },
-  { name: "Quiz Group", desc: "Fun quiz sessions that build general knowledge and quick thinking skills.", icon: "🧠" },
-  { name: "Singing & Music", desc: "Group singing sessions covering devotional songs, patriotic songs and more.", icon: "🎵" },
+  { name: "Drawing Club", desc: "Weekly art sessions where students explore colours, shapes and creative techniques.", icon: "🎨", gradient: "from-amber-500/10 to-orange-500/10" },
+  { name: "Story Club", desc: "Children come together to read, share and create their own stories.", icon: "📖", gradient: "from-blue-500/10 to-indigo-500/10" },
+  { name: "Quiz Group", desc: "Fun quiz sessions that build general knowledge and quick thinking skills.", icon: "🧠", gradient: "from-violet-500/10 to-purple-500/10" },
+  { name: "Singing & Music", desc: "Group singing sessions covering devotional songs, patriotic songs and more.", icon: "🎵", gradient: "from-emerald-500/10 to-teal-500/10" },
 ];
 
 const achievements = [
@@ -27,10 +31,26 @@ const achievements = [
 ];
 
 const galleryPreviews = [
-  { label: "Sports Day 2024", color: "from-green-400 to-green-600" },
-  { label: "Annual Day 2024", color: "from-purple-400 to-purple-600" },
-  { label: "Arts & Craft", color: "from-amber-400 to-amber-600" },
-  { label: "Cultural Event", color: "from-pink-400 to-pink-600" },
+  {
+    label: "Fun Games",
+    color: "from-green-400 to-green-600",
+    imageUrl: localImage("Games.png"),
+  },
+  {
+    label: "Annual Day",
+    color: "from-purple-400 to-purple-600",
+    imageUrl: localImage("Annual day.png"),
+  },
+  {
+    label: "Yellow Day",
+    color: "from-amber-400 to-amber-600",
+    imageUrl: localImage("Yellow day.png"),
+  },
+  {
+    label: "Rama Navami Celebrations",
+    color: "from-pink-400 to-pink-600",
+    imageUrl: localImage("Rama Navami.jpg"),
+  },
 ];
 
 export default function StudentLife() {
@@ -43,7 +63,7 @@ export default function StudentLife() {
       />
 
       {/* INTRO */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Holistic Development</div>
           <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ color: "hsl(220,60%,25%)" }}>
@@ -54,10 +74,10 @@ export default function StudentLife() {
             At ROBOMINDS SCHOOL, we believe a happy child is a learning child. Beyond the Telangana Board curriculum, we make sure every student has time to play, create, perform and grow as a whole person.
           </p>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* SPORTS */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -82,25 +102,61 @@ export default function StudentLife() {
                 </ul>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              {["Sports Day 2024", "Relay Race", "Group Games", "Annual Sports"].map((label, i) => (
-                <div key={i} className={`h-40 rounded-xl flex items-end p-3 bg-gradient-to-br ${i % 2 === 0 ? "from-green-400 to-green-600" : "from-teal-400 to-teal-600"}`}>
-                  <span className="text-white text-xs font-semibold bg-black/30 px-2 py-1 rounded">{label}</span>
+            <div className="grid grid-cols-1 gap-4">
+              {[
+                { label: "Fun Games", image: localImage("Games.png") },
+              ].map(({ label, image }, i) => (
+                <div
+                  key={i}
+                  className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/90 p-2 shadow-lg backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div
+                    className={`relative flex h-40 items-end overflow-hidden rounded-xl bg-gradient-to-br ${i % 2 === 0 ? "from-green-400 to-green-600" : "from-teal-400 to-teal-600"}`}
+                    style={{
+                      backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.1)), url("${image}")`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                    }}
+                  >
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent opacity-95" />
+                    <span className="relative z-10 m-3 rounded-md bg-black/35 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                      {label}
+                    </span>
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-colors duration-300 group-hover:border-accent/25" />
                 </div>
               ))}
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ARTS & CRAFT */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="grid grid-cols-2 gap-4 order-2 lg:order-1">
-              {["Drawing & Colouring", "Craft Projects", "Art Display", "Seasonal Art"].map((label, i) => (
-                <div key={i} className={`h-40 rounded-xl flex items-end p-3 bg-gradient-to-br ${i % 2 === 0 ? "from-amber-400 to-amber-600" : "from-orange-400 to-orange-600"}`}>
-                  <span className="text-white text-xs font-semibold bg-black/30 px-2 py-1 rounded">{label}</span>
+            <div className="grid grid-cols-1 gap-4 order-2 lg:order-1">
+              {[
+                { label: "Yellow Day", image: localImage("Yellow day.png") },
+              ].map(({ label, image }, i) => (
+                <div
+                  key={i}
+                  className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/90 p-2 shadow-lg backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div
+                    className={`relative flex h-40 items-end overflow-hidden rounded-xl bg-gradient-to-br ${i % 2 === 0 ? "from-amber-400 to-amber-600" : "from-orange-400 to-orange-600"}`}
+                    style={{
+                      backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.1)), url("${image}")`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                    }}
+                  >
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent opacity-95" />
+                    <span className="relative z-10 m-3 rounded-md bg-black/35 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                      {label}
+                    </span>
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-colors duration-300 group-hover:border-accent/25" />
                 </div>
               ))}
             </div>
@@ -128,10 +184,10 @@ export default function StudentLife() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* FESTIVALS & EVENTS */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -150,10 +206,10 @@ export default function StudentLife() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* CLUBS */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -163,19 +219,26 @@ export default function StudentLife() {
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {clubs.map(({ name, desc, icon }, i) => (
-              <div key={i} className="bg-gray-50 border border-gray-100 rounded-xl p-5 hover:shadow-md transition-shadow">
-                <div className="text-3xl mb-3">{icon}</div>
-                <h3 className="font-bold text-gray-900 mb-2">{name}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
+            {clubs.map(({ name, desc, icon, gradient }, i) => (
+              <div
+                key={i}
+                className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/90 p-6 shadow-lg backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
+                <div className="relative z-10">
+                  <div className="mb-3 text-3xl">{icon}</div>
+                  <h3 className="mb-2 font-bold text-primary">{name}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                </div>
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-colors duration-300 group-hover:border-accent/25" />
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ACHIEVEMENTS / HONOUR ROLL */}
-      <section className="py-16 bg-gray-50">
+      <SectionReveal className="py-16 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -201,19 +264,35 @@ export default function StudentLife() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* GALLERY PREVIEW */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <p className="text-gray-600 text-lg mb-2">See more moments from life at ROBOMINDS</p>
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            {galleryPreviews.map(({ label, color }, i) => (
-              <div key={i} className={`h-32 rounded-xl bg-gradient-to-br ${color} flex items-end p-2`}>
-                <span className="text-white text-xs font-semibold bg-black/30 px-2 py-0.5 rounded">{label}</span>
+            {galleryPreviews.map(({ label, color, imageUrl }, i) => (
+              <div
+                key={i}
+                className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/90 p-2 shadow-lg backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div
+                  className={`relative flex h-32 items-end overflow-hidden rounded-xl bg-gradient-to-br ${color}`}
+                  style={{
+                    backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.1)), url("${imageUrl}")`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }}
+                >
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent opacity-95" />
+                  <span className="relative z-10 m-2 rounded-md bg-black/35 px-2 py-0.5 text-xs font-semibold text-white backdrop-blur-sm">
+                    {label}
+                  </span>
+                </div>
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-colors duration-300 group-hover:border-accent/25" />
               </div>
             ))}
           </div>
@@ -226,7 +305,7 @@ export default function StudentLife() {
             </Link>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

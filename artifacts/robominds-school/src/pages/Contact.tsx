@@ -1,5 +1,6 @@
 import { Phone, MessageCircle, MapPin, Clock, Mail } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 import EnquiryForm from "@/components/EnquiryForm";
 
 const contactDetails = [
@@ -7,8 +8,9 @@ const contactDetails = [
     icon: MapPin,
     title: "Our Address",
     detail: "6-52, Rd No. 2, Phase 2, Bhavanipuram, RC Puram, Hyderabad — 502032",
-    action: { label: "Get Directions", href: "https://maps.google.com/?q=Bhavanipuram,RC+Puram,Hyderabad" },
+    action: { label: "Get Directions", href: "https://maps.app.goo.gl/pZvySFGzC9hHQFKu5" },
     color: "bg-amber-100 text-amber-600",
+    gradient: "from-amber-500/10 to-orange-500/10",
   },
   {
     icon: Phone,
@@ -16,6 +18,7 @@ const contactDetails = [
     detail: "+91 94418 68384",
     action: { label: "Call Now", href: "tel:+919441868384" },
     color: "bg-blue-100 text-blue-600",
+    gradient: "from-blue-500/10 to-indigo-500/10",
   },
   {
     icon: MessageCircle,
@@ -23,6 +26,7 @@ const contactDetails = [
     detail: "+91 94418 68384",
     action: { label: "WhatsApp Us", href: "https://wa.me/919441868384" },
     color: "bg-green-100 text-green-600",
+    gradient: "from-emerald-500/10 to-teal-500/10",
   },
   {
     icon: Mail,
@@ -30,12 +34,14 @@ const contactDetails = [
     detail: "info@robomindsschool.com",
     action: { label: "Send Email", href: "mailto:info@robomindsschool.com" },
     color: "bg-purple-100 text-purple-600",
+    gradient: "from-violet-500/10 to-purple-500/10",
   },
   {
     icon: Clock,
     title: "School Timings",
     detail: "Mon–Sat: 8:30 AM – 3:30 PM",
     color: "bg-indigo-100 text-indigo-600",
+    gradient: "from-sky-500/10 to-cyan-500/10",
   },
 ];
 
@@ -49,7 +55,7 @@ export default function Contact() {
       />
 
       {/* CONTACT DETAILS */}
-      <section className="py-16 bg-white">
+      <SectionReveal className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="text-amber-500 font-semibold text-sm uppercase tracking-wider mb-2">Get in Touch</div>
@@ -57,13 +63,18 @@ export default function Contact() {
             <div className="w-12 h-1 bg-amber-400 rounded mx-auto mt-3" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {contactDetails.map(({ icon: Icon, title, detail, action, color }, i) => (
-              <div key={i} className="bg-gray-50 border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-                <div className={`w-12 h-12 ${color} rounded-xl flex items-center justify-center mb-4`}>
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-1">{title}</h3>
-                <p className="text-gray-600 text-sm mb-4 leading-relaxed">{detail}</p>
+            {contactDetails.map(({ icon: Icon, title, detail, action, color, gradient }, i) => (
+              <div
+                key={i}
+                className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/90 p-6 shadow-lg backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
+                <div className="relative z-10">
+                  <div className={`w-12 h-12 ${color} rounded-xl flex items-center justify-center mb-4`}>
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-bold text-primary mb-1">{title}</h3>
+                  <p className="text-sm mb-4 leading-relaxed text-muted-foreground">{detail}</p>
                 {action && (
                   <a
                     href={action.href}
@@ -75,14 +86,16 @@ export default function Contact() {
                     {action.label} →
                   </a>
                 )}
+                </div>
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-colors duration-300 group-hover:border-accent/25" />
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* MAP + FORM */}
-      <section className="py-12 bg-gray-50">
+      <SectionReveal className="py-12 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Google Map */}
@@ -98,13 +111,13 @@ export default function Contact() {
                   height="100%"
                   frameBorder="0"
                   style={{ border: 0 }}
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.5!2d78.3!3d17.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zBhavanipuram+RC+Puram!5e0!3m2!1sen!2sin!4v1"
+                  src="https://www.google.com/maps?q=ROBOMINDS%20SCHOOL%2C%20Ramachandrapuram%2C%20Hyderabad%2C%20Telangana&output=embed"
                   allowFullScreen
                   loading="lazy"
                 />
               </div>
               <a
-                href="https://maps.google.com/?q=Bhavanipuram,RC+Puram,Hyderabad"
+                href="https://maps.app.goo.gl/pZvySFGzC9hHQFKu5"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 bg-blue-900 text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-blue-800 transition-colors"
@@ -133,10 +146,10 @@ export default function Contact() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* QUICK CONTACTS */}
-      <section className="py-10 bg-white border-t border-gray-100">
+      <SectionReveal className="py-10 bg-white border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <p className="text-gray-500 text-sm mb-4">Prefer to get in touch directly?</p>
           <div className="flex flex-wrap justify-center gap-4">
@@ -160,7 +173,7 @@ export default function Contact() {
             </a>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }
