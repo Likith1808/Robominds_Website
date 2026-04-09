@@ -1,5 +1,3 @@
-"use client";
-
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft } from "lucide-react";

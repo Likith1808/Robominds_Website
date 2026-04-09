@@ -1,5 +1,3 @@
-"use client";
-
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Phone, MessageCircle, MapPin, Clock, Mail } from "lucide-react";
